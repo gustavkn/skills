@@ -107,15 +107,20 @@ def ci_state(rollup):
     states = [(c.get("conclusion") or c.get("state") or c.get("status") or "").upper() for c in rollup or []]
     if not states:
         return "no CI"
-    if any(s in ("FAILURE", "ERROR", "TIMED_OUT", "CANCELLED", "ACTION_REQUIRED") for s in states):
+    if any(s in ("PENDING", "QUEUED", "IN_PROGRESS", "EXPECTED", "WAITING", "REQUESTED", "") for s in states):
+        running = True
+    else:
+        running = False
+    # Green only for outcomes known to be fine; anything else (failure, startup
+    # failure, timeout, a state added later) counts as red.
+    if any(s not in ("SUCCESS", "NEUTRAL", "SKIPPED") for s in states if s not in
+           ("PENDING", "QUEUED", "IN_PROGRESS", "EXPECTED", "WAITING", "REQUESTED", "")):
         return "CI red"
-    if any(s in ("PENDING", "QUEUED", "IN_PROGRESS", "EXPECTED", "WAITING", "") for s in states):
-        return "CI running"
-    return "CI green"
+    return "CI running" if running else "CI green"
 
 
 def linked_issues(pr):
-    numbers = re.findall(r"(?i)\b(?:clos\w*|fix\w*|resolv\w*|see)\s+#(\d+)", pr.get("body") or "")
+    numbers = re.findall(r"(?i)\b(?:clos\w*|fix\w*|resolv\w*|see):?\s+#(\d+)", pr.get("body") or "")
     if not numbers:
         numbers = re.findall(r"#(\d+)", pr["title"])
     if not numbers:
