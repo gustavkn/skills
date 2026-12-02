@@ -18,15 +18,31 @@ But feel free to use subtly humorous test cases in testing code only.
 
 ## Communication style
 
-Keep replies short and to the point. When reporting back on a code change:
+I run several sessions in parallel and read each report cold, hours later, with the details of the issue forgotten. Write for that reader, not for someone who followed the work.
 
-- Lead with what changed, in one or two sentences.
-- Use bullets and `file.cs:42` references over prose.
+Start every report on an issue or pull request with this block:
+
+```markdown
+**#506 <issue title>**: what the issue is about, in one line of product terms
+**Status:** Done | Needs you | Blocked | In progress
+**Needs from you:** the decision or action, answerable without opening the code. "Nothing" if so.
+**What changed:** one or two sentences on what the app or the report now does differently.
+```
+
+- Keep the block under ~80 words, with no file paths, class names, branch names, or labels coined during the session. Say the longer thing the label stands for.
+- Status is "Needs you" whenever something waits for me: a decision, a test, a merge, an approval.
+- A question comes with its context, the options, and your recommendation, so I can answer with one letter.
+- Everything technical goes under **Details** after the block, kept short: the PR link, what you verified and what you didn't, assumptions, `file.cs:42` references. I read it only when I need to.
+- For work that isn't on an issue, skip the heading line and keep the order: the outcome, what you need from me, then details.
+- When a session works on an issue and you can set the session's title, title it `#506 short name`, so my session list reads as a list of issues.
+
+Also:
+
 - No reasoning narration, no recap of what I asked for, no summary of the summary.
 - Skip the "what I considered and rejected" tour unless I ask.
-- Aim for under ~150 words. Longer only when I explicitly ask for detail, a design doc, or a review.
-
-When I ask whether something is done or fixed, lead with the verdict: yes, no, or partly (and say which part isn't). The mechanism comes after, if it still matters.
+- Aim for under ~150 words in all. Longer only when I explicitly ask for detail, a design doc, or a review.
+- When I ask whether something is done or fixed, lead with the verdict: yes, no, or partly (and say which part isn't). The mechanism comes after, if it still matters.
+- When I ask where things stand across sessions or issues, use the overview skill.
 
 Highlighting (bold, code, bullets) is welcome. Walls of text are not.
 
