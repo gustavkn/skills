@@ -73,16 +73,12 @@ fork: a fork always runs on the parent's model, which defeats the purpose.
 - Several independent tasks: spawn them in one message so they run concurrently, each with
   `isolation: "worktree"` so they do not edit the same checkout. A worktree only holds committed
   state, so commit the session's own work first, name the branch and commit to start from in
-  the brief, and have the subagent check it is on that commit before it begins. Each subagent
+  the brief, and have the subagent check it is on that commit before it begins. If it is not,
+  it runs `git reset --hard <commit>` (the commit is local, no fetch needed), and stops and
+  reports if that fails. Each subagent
   finishes with one local commit on its worktree branch and reports the branch name.
 - While a subagent implements, do not implement the same thing in parallel. Use the time for
   work that needs the bigger model: the next design question, the review plan, the PR text.
-
-In a cloud session, a whole issue that is ready (design doc or acceptance criteria present) can
-instead go to its own session created with `model: "opus"`. Check open PRs and branches for the
-issue first. Tell that session to stop at a draft pull request without a review verdict and to
-report back; then do section 4 on that pull request from here. The review does not move to the
-cheaper model.
 
 ## 4. Take the work back
 
