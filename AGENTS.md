@@ -52,6 +52,8 @@ I develop software almost in most of the Microsoft Stack, especially C#, Azure a
 
 When I want to develop a new feature or epic that has no design yet, use the brainstorm skill. An issue that already has a design doc or acceptance criteria is ready: implement it without brainstorming.
 
+When a Claude session runs on Fable: architecture, design, planning and review stay on that model, and implementation that a design already specifies goes to an Opus subagent. Use the delegate-implementation skill.
+
 I'm a big fan of "boring technology", meaning I prefer to use well-established, battle-tested technologies over trendy, cutting-edge ones.
 
 While the above about boring technologies is true, I also work with LLMs and foundation models, incorporating them both into my applications as well as my development flow.
