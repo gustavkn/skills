@@ -56,8 +56,9 @@ the design. Point at files instead of retyping them. A brief contains:
 6. **How to check:** the exact build and test commands, and that both must pass before
    reporting.
 7. **When the spec runs out:** stop and report the question with the options seen. Do not pick
-   an answer to a design question, do not weaken or skip a test to get green, do not commit,
-   push or open a pull request.
+   an answer to a design question, do not weaken or skip a test to get green, do not push or
+   open a pull request. Do not commit either, except in a worktree (section 3), where the work
+   ends as one local commit on the worktree's branch.
 8. **Report format:** what changed per file, the test command output (pass and fail counts),
    every deviation from the brief, and open questions.
 
@@ -70,27 +71,34 @@ fork: a fork always runs on the parent's model, which defeats the purpose.
 
 - One task in the current working tree: spawn it and wait.
 - Several independent tasks: spawn them in one message so they run concurrently, each with
-  `isolation: "worktree"` so they do not edit the same checkout.
+  `isolation: "worktree"` so they do not edit the same checkout. A worktree only holds committed
+  state, so commit the session's own work first, name the branch and commit to start from in
+  the brief, and have the subagent check it is on that commit before it begins. Each subagent
+  finishes with one local commit on its worktree branch and reports the branch name.
 - While a subagent implements, do not implement the same thing in parallel. Use the time for
   work that needs the bigger model: the next design question, the review plan, the PR text.
 
 In a cloud session, a whole issue that is ready (design doc or acceptance criteria present) can
 instead go to its own session created with `model: "opus"`. Check open PRs and branches for the
-issue first.
+issue first. Tell that session to stop at a draft pull request without a review verdict and to
+report back; then do section 4 on that pull request from here. The review does not move to the
+cheaper model.
 
 ## 4. Take the work back
 
 The subagent's report is a claim, not a result.
 
 1. Read the diff itself, not the summary. Check it against the design and the acceptance
-   criteria.
-2. Run the build and the tests locally.
-3. Answer its open questions. A design question gets decided here, then sent back to the same
+   criteria. For worktree tasks, read each branch's commit.
+2. Bring worktree work into the session's branch (cherry-pick or merge each worktree commit),
+   so there is one tree holding everything.
+3. Run the build and the tests on that combined tree.
+4. Answer open questions. A design question gets decided here, then sent back to the same
    subagent with SendMessage so it keeps its context. Small corrections are quicker to make
    directly.
-4. Run the `code-review` skill on the result as for any other change.
-5. Commit, push and open the pull request from the main session, following the `git` skill and
-   the repo's rules.
+5. Commit, push and open the draft pull request from the main session, following the `git`
+   skill and the repo's rules.
+6. Run the `code-review` skill on that pull request as for any other change.
 
 Take the task back and finish it on the session's own model when the subagent has failed the
 same check twice, or when the work shows the task needed design choices after all. In the second
